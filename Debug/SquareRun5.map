@@ -1,7 +1,7 @@
 ******************************************************************************
             TI ARM Clang Linker PC v4.0.4                      
 ******************************************************************************
->> Linked Sat Jul  4 11:11:56 2026
+>> Linked Sat Jul  4 11:40:22 2026
 
 OUTPUT FILE NAME:   <SquareRun5.out>
 ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00001009
@@ -88,7 +88,7 @@ section   page    origin      length       input sections
                   000010fc    00000012                 : dl_uart.o (.text.DL_UART_setClockConfig)
                   0000110e    00000012     libc.a : copy_decompress_none.c.obj (.text:decompress:none)
                   00001120    00000010     driverlib.a : dl_timer.o (.text.DL_Timer_setCaptureCompareValue)
-                  00001130    0000000c     pid.o (.text.PID_GetLastValidPosition)
+                  00001130    0000000c     pid.o (.text.PID_GetFilteredPosition)
                   0000113c    0000000a     driverlib.a : dl_common.o (.text.DL_Common_delayCycles)
                   00001146    00000002     --HOLE-- [fill = 0]
                   00001148    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
@@ -260,7 +260,7 @@ address   name
 00000877  NMI_Handler                     
 000000c1  PID_CalculatePosition           
 00000375  PID_Compute                     
-00001131  PID_GetLastValidPosition        
+00001131  PID_GetFilteredPosition         
 00000741  PID_Init                        
 00000ca9  PID_Reset                       
 0000022d  PID_Update                      
@@ -464,7 +464,7 @@ address   name
 000010fd  DL_UART_setClockConfig          
 0000110f  __TI_decompress_none            
 00001121  DL_Timer_setCaptureCompareValue 
-00001131  PID_GetLastValidPosition        
+00001131  PID_GetFilteredPosition         
 0000113d  DL_Common_delayCycles           
 00001149  __aeabi_memcpy                  
 00001149  __aeabi_memcpy4                 

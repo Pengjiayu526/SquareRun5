@@ -51,7 +51,7 @@ int main(void)
      * PID 初始化:
      *   Kp=1.0, Ki=0, Kd=0.5, base_speed=35%, trim=0
      */
-    PID_Init(2.7f, 0.0f, 0.8f,40.0f, 0.0f);
+    PID_Init(2.9f, 0.0f, 0.8f,40.0f, 0.0f);
 
     /* 直角转弯状态机初始化 */
     Corner_Init();

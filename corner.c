@@ -150,11 +150,13 @@ void Corner_Update(uint16_t sensor_values)
      *=======================================================================*/
     case CORNER_STATE_WHITE_DETECT:
         /*
-         * 读取最后有效线位置:
-         *   LastPosition < 0 → 线在车左侧消失 → 左转
-         *   LastPosition > 0 → 线在车右侧消失 → 右转
+         * 读取 EMA 滤波后的线位置 (不用 raw last position,
+         * 避免 PID 过冲导致单帧瞬时值符号翻转):
+         *   FilteredPosition < 0 → 线在车左侧消失 → 左转
+         *   FilteredPosition > 0 → 线在车右侧消失 → 右转
          */
-        last_position = PID_GetLastValidPosition();
+        /* 使用 EMA 滤波后的位置, 避免单帧过冲导致方向误判 */
+        last_position = PID_GetFilteredPosition();
 
         if (last_position < 0.0f) {
             gTurnDir = CORNER_TURN_LEFT;
